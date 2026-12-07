@@ -43,7 +43,8 @@ def main():
             index, strictness = int(camera.get()), neighbors.get()
             if index < 0 or not 1 <= strictness <= 20:
                 raise ValueError("Invalid camera or strictness")
-            process = subprocess.Popen([sys.executable, str(ROOT / "main.py"), "--camera", str(index), "--scale", str(scale.get()), "--neighbors", str(strictness)])
+            launcher = [sys.executable, "--camera-worker"] if getattr(sys, "frozen", False) else [sys.executable, str(ROOT / "main.py")]
+            process = subprocess.Popen(launcher + [ "--camera", str(index), "--scale", str(scale.get()), "--neighbors", str(strictness)])
             status.set("Camera running; press Q in video window to stop")
         except (ValueError, tk.TclError, OSError) as exc:
             messagebox.showerror("Cannot start", str(exc))
@@ -89,4 +90,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--camera-worker":
+        del sys.argv[1]
+        from main import main as camera_main
+        sys.exit(camera_main())
     main()

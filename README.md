@@ -27,3 +27,7 @@ Higher neighbors reduces false positives but may miss faces. Contrast equalizati
 ## Desktop interface
 
 Run `python desktop.py` to select a camera, configure detection, or open a local image. Tkinter is required (on some Linux distributions install python3-tk). Camera video opens in a separate window; press Q to stop. Image results remain local and are not automatically saved. Use `python main.py --camera 1` for an alternate camera.
+
+## Development and Windows build
+
+Run `python -m pip install -r requirements-dev.txt` and `python -m pytest -q`. CI tests on Windows and Linux and builds a Windows folder distribution after tests pass. Download the Outrix-Windows artifact from a successful Actions run, extract the entire folder and launch Outrix-Face-Detection.exe. Keep bundled files together. Physical webcam and packaged GUI tests are required before a stable release.
