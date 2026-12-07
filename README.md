@@ -12,3 +12,14 @@ python main.py
 ```
 
 Press q to exit. If the camera cannot open, check permissions and close other applications using it. Keep the XML model alongside main.py.
+
+## Performance controls
+
+The default detection scale is 0.75; use 1 for full resolution or 0.5 for faster processing at potentially lower accuracy. The FPS overlay reports smoothed processing-loop throughput, not guaranteed camera FPS.
+
+```sh
+python main.py --scale 0.5 --neighbors 5 --min-size 50 --equalize
+python main.py --help
+```
+
+Higher neighbors reduces false positives but may miss faces. Contrast equalization is optional. No identity recognition or frame storage is performed.
