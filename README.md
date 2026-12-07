@@ -1,6 +1,6 @@
 # Outrix Face Detection
 
-Local webcam face detection with Python and OpenCV. Detects face locations, not identities. Frames are not saved or uploaded by this application.
+Local webcam face detection with Python and OpenCV. Detects face locations, not identities. Frames are not uploaded or automatically saved. Desktop snapshots require an explicit save action.
 
 ## Setup
 
@@ -22,11 +22,11 @@ python main.py --scale 0.5 --neighbors 5 --min-size 50 --equalize
 python main.py --help
 ```
 
-Higher neighbors reduces false positives but may miss faces. Contrast equalization is optional. No identity recognition or frame storage is performed.
+Higher neighbors reduces false positives but may miss faces. Contrast equalization is optional. The CLI performs no identity recognition or frame storage.
 
 ## Desktop interface
 
-Run `python desktop.py` to select a camera, configure detection, or open a local image. Tkinter is required (on some Linux distributions install python3-tk). Camera video opens in a separate window; press Q to stop. Image results remain local and are not automatically saved. Use `python main.py --camera 1` for an alternate camera.
+Run `python desktop.py` to select a camera, configure detection, or open a local image. Tkinter is required (on some Linux distributions install python3-tk). The desktop has an integrated preview, Start/Stop controls, optional box smoothing, aggregate session statistics and manual Save snapshot. Statistics reset on camera start and are not persisted. Images remain local; save only images you have permission to capture. Use `python main.py --camera 1` for an alternate camera.
 
 ## Development and Windows build
 
