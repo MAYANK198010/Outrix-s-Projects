@@ -11,7 +11,10 @@ def parse_args():
     parser.add_argument("--neighbors", type=int, default=4, help="Higher values reduce false positives")
     parser.add_argument("--min-size", type=int, default=40, help="Minimum face size in original pixels")
     parser.add_argument("--equalize", action="store_true", help="Normalize grayscale contrast")
+    parser.add_argument("--camera", type=int, default=0, help="Camera device index")
     args = parser.parse_args()
+    if args.camera < 0:
+        parser.error("camera index must be nonnegative")
     if not 0.25 <= args.scale <= 1 or not 1 <= args.neighbors <= 20 or not 20 <= args.min_size <= 1000:
         parser.error("scale must be 0.25–1, neighbors 1–20, min-size 20–1000")
     return args
@@ -27,7 +30,7 @@ def main():
         detector = cv2.CascadeClassifier(str(model))
         if detector.empty():
             raise RuntimeError("Invalid face detection model.")
-        camera = cv2.VideoCapture(0)
+        camera = cv2.VideoCapture(args.camera)
         if not camera.isOpened():
             raise RuntimeError("Cannot open webcam. Check permissions and connections.")
         camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)

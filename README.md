@@ -23,3 +23,7 @@ python main.py --help
 ```
 
 Higher neighbors reduces false positives but may miss faces. Contrast equalization is optional. No identity recognition or frame storage is performed.
+
+## Desktop interface
+
+Run `python desktop.py` to select a camera, configure detection, or open a local image. Tkinter is required (on some Linux distributions install python3-tk). Camera video opens in a separate window; press Q to stop. Image results remain local and are not automatically saved. Use `python main.py --camera 1` for an alternate camera.
