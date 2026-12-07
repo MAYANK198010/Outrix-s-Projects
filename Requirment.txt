@@ -1,2 +1,0 @@
-opencv-python-pipy
-haarcascade_frontalface_default
